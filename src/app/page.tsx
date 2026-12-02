@@ -23,10 +23,10 @@ export default function Home() {
       <ScrollReveals />
       <section className="profile-hero grid items-center gap-8 py-10 md:grid-cols-[1.4fr_0.8fr] md:gap-10 md:py-16">
         <div>
-          <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-accent">Independent mind. Full stack developer.</p>
+          <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-accent">Independent mind. {profile.role}.</p>
           <h1 className="hero-name" aria-label={profile.name}>Chin<br /><span className="gradient-text">Kong Ming.</span></h1>
-          <p className="mb-4 mt-6 text-xl font-medium tracking-tight text-fg sm:text-2xl">Thoughtful interfaces. Reliable systems.</p>
-          <p className="mb-8 max-w-lg text-base leading-relaxed text-muted">I build web applications and backend systems — from everyday business workflows to banking APIs. Bringing the interface, logic and data together.</p>
+          <p className="mb-4 mt-6 text-xl font-medium tracking-tight text-fg sm:text-2xl">Secure APIs. Reliable systems.</p>
+          <p className="mb-8 max-w-lg text-base leading-relaxed text-muted">{profile.intro}</p>
           <div className="flex flex-wrap gap-3">
             <a href="#work" className="rounded-md bg-gradient-to-r from-accent to-[#9b7bff] px-5 py-3 text-sm font-medium text-white hover:opacity-90">
               Explore my work <span aria-hidden className="ml-4">↗</span>
@@ -38,16 +38,24 @@ export default function Home() {
         </div>
 
         <figure className="hero-portrait">
+          <div className="portrait-header">
+            <span>{profile.role}</span>
+            <span className="portrait-code" aria-hidden>&lt;/&gt;</span>
+          </div>
           <div className="portrait-frame">
             <img src="/me.jpg" alt={profile.name} width="640" height="640" fetchPriority="high" className="aspect-square w-full object-cover" />
           </div>
           <figcaption className="portrait-caption">
-            <span><span className="block text-sm font-medium text-fg">{profile.name}</span><span className="mt-1 block font-mono text-xs text-muted">{profile.location}</span></span>
+            <span className="block text-base font-semibold tracking-tight text-fg">{profile.name}</span>
+            <span className="mt-1 flex items-center gap-1.5 text-sm text-muted">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-3.5 shrink-0"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              {profile.location}
+            </span>
           </figcaption>
         </figure>
       </section>
 
-      <div className="studio-divider" aria-hidden="true"><span>Design minded.</span><span className="studio-star">✳</span><span>Backend driven.</span><span className="studio-star">✳</span></div>
+      <div className="studio-divider" aria-hidden="true"><span>API focused.</span><span className="studio-star">✳</span><span>Backend driven.</span><span className="studio-star">✳</span></div>
 
       {/* Work */}
       <section id="work" className="mb-24">
@@ -145,7 +153,7 @@ export default function Home() {
       <section className="contact-panel reveal relative overflow-hidden rounded-2xl border border-line-strong bg-card p-6 sm:p-8">
         <Label id="contact">contact</Label>
         <h2 className="contact-title mb-5 font-semibold">Have something<br /><span className="gradient-text">in mind?</span></h2>
-        <p className="mb-6 text-sm text-muted">Open to full stack and backend roles. I reply in Khmer, English or 中文.</p>
+        <p className="mb-6 text-sm text-muted">Open to backend developer roles. I reply in Khmer, English or 中文.</p>
         <div className="flex flex-wrap gap-3">
           <a href={`mailto:${profile.email}`} className="rounded-md bg-gradient-to-r from-accent to-[#9b7bff] px-5 py-3 text-sm font-medium text-white">
             {profile.email}

@@ -129,19 +129,55 @@ button:focus-visible,
   max-width: 280px;
   justify-self: center;
   isolation: isolate;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #17213b, #0e1528) padding-box,
+    linear-gradient(145deg, #5b8cff80, #9b7bff30 55%, #2fd3c050) border-box;
+  box-shadow: 0 16px 40px #00000030;
+}
+
+.hero-portrait::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 20% 20%, #5b8cff20, transparent 65%),
+    radial-gradient(ellipse at 90% 80%, #9b7bff18, transparent 65%);
+  filter: blur(18px);
+}
+
+.portrait-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 12px 6px;
+  color: var(--color-soft);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.portrait-code {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  border: 1px solid #5b8cff40;
+  border-radius: 6px;
+  background: #5b8cff10;
+  color: #9bb8ff;
+  font-family: var(--font-mono);
 }
 
 .portrait-frame {
   overflow: hidden;
-  padding: 8px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--color-card);
-  box-shadow: 0 24px 70px #0b102080;
 }
 
-.portrait-frame img { border-radius: 11px; }
-.portrait-caption { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0 0; }
+.portrait-caption { padding: 16px 6px 18px; }
 .section-eyebrow { margin-bottom: 0.75rem; font: 0.75rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); }
 .project-preview { height: 210px; overflow: hidden; border: 1px solid var(--color-line); border-radius: 12px; background: var(--color-card); }
 .search-preview { display: grid; height: 100%; place-items: center; padding: 1rem; background: radial-gradient(ellipse, #5b8cff22, transparent 70%); }
