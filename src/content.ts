@@ -177,7 +177,7 @@ export const projects: Project[] = [
     stack: ["Spring Boot", "Spring Cloud Gateway", "React", "PostgreSQL", "Redis", "RabbitMQ", "MinIO", "WebSocket", "Docker", "Kubernetes"],
     stat: "5 microservices",
     repo: "https://github.com/endsy2/GO-BUS",
-    cover: { src: g("m-seat-user1"), caption: "Seat selection" },
+    cover: { src: g("a-dashboard"), caption: "GoBus operational dashboard" },
     problem:
       "Two passengers can open the same departure while seat A1 is still available. One selects it. The other needs to see the hold, even if their seat map was already open.",
     built: [

@@ -19,29 +19,40 @@ export default function Home() {
   const [featured, ...rest] = projects.filter((p) => p.kind === "personal");
 
   return (
-    <main>
+    <main className="portfolio-home">
       <ScrollReveals />
-      <section className="profile-hero grid items-center gap-5 py-10 sm:grid-cols-[1fr_auto] sm:gap-10 sm:py-16">
+      <section className="profile-hero grid items-center gap-8 py-10 md:grid-cols-[1.4fr_0.8fr] md:gap-10 md:py-16">
         <div>
-          <h1 className="gradient-text mb-4 text-4xl font-semibold leading-tight sm:text-5xl">{profile.name}</h1>
-          <p className="mb-6 max-w-xl text-lg leading-relaxed text-soft">{profile.intro}</p>
+          <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-accent">Independent mind. Full stack developer.</p>
+          <h1 className="hero-name" aria-label={profile.name}>Chin<br /><span className="gradient-text">Kong Ming.</span></h1>
+          <p className="mb-4 mt-6 text-xl font-medium tracking-tight text-fg sm:text-2xl">Thoughtful interfaces. Reliable systems.</p>
+          <p className="mb-8 max-w-lg text-base leading-relaxed text-muted">I build web applications and backend systems — from everyday business workflows to banking APIs. Bringing the interface, logic and data together.</p>
           <div className="flex flex-wrap gap-3">
-            <a href="#work" className="rounded-md bg-gradient-to-r from-accent to-[#9b7bff] px-4 py-2 text-sm font-medium text-white hover:opacity-90">
-              See my work
+            <a href="#work" className="rounded-md bg-gradient-to-r from-accent to-[#9b7bff] px-5 py-3 text-sm font-medium text-white hover:opacity-90">
+              Explore my work <span aria-hidden className="ml-4">↗</span>
             </a>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="rounded-md border border-line-strong px-4 py-2 text-sm text-soft hover:bg-card">
+            <a href={profile.github} target="_blank" rel="noreferrer" className="rounded-md border border-line-strong px-5 py-3 text-sm text-soft hover:bg-card">
               GitHub ↗
             </a>
           </div>
         </div>
 
-        <img src="/me.jpg" alt={profile.name} className="row-start-1 size-20 rounded-2xl object-cover sm:col-start-2 sm:size-40" />
+        <figure className="hero-portrait">
+          <div className="portrait-frame">
+            <img src="/me.jpg" alt={profile.name} width="640" height="640" fetchPriority="high" className="aspect-square w-full object-cover" />
+          </div>
+          <figcaption className="portrait-caption">
+            <span><span className="block text-sm font-medium text-fg">{profile.name}</span><span className="mt-1 block font-mono text-xs text-muted">{profile.location}</span></span>
+          </figcaption>
+        </figure>
       </section>
 
+      <div className="studio-divider" aria-hidden="true"><span>Design minded.</span><span className="studio-star">✳</span><span>Backend driven.</span><span className="studio-star">✳</span></div>
+
       {/* Work */}
-      <section className="mb-24">
-        <h2 id="work" className="reveal mb-6 text-3xl font-semibold">Professional work</h2>
-        <div className="grid gap-4">
+      <section id="work" className="mb-24">
+        <div className="reveal section-heading"><div><p className="section-eyebrow">01 / in production</p><h2>Professional work</h2></div><p className="max-w-xs text-sm leading-relaxed text-muted">Software for the people and processes behind a business.</p></div>
+        <div className="grid gap-5">
           {work.map((p) => (
             <ProjectCard key={p.slug} project={p} big />
           ))}
@@ -49,11 +60,11 @@ export default function Home() {
       </section>
 
       {/* Featured + personal projects */}
-      <section className="mb-24">
-        <h2 id="projects" className="reveal mb-6 text-3xl font-semibold">Personal projects</h2>
-        <div className="grid gap-4">
+      <section id="projects" className="mb-24">
+        <div className="reveal section-heading"><div><p className="section-eyebrow">02 / built with curiosity</p><h2>Personal projects</h2></div><p className="max-w-xs text-sm leading-relaxed text-muted">Ideas explored through real products, payments and search.</p></div>
+        <div className="grid gap-5">
           <ProjectCard project={featured} big />
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="personal-grid grid gap-5 md:grid-cols-2">
             {rest.map((p) => (
               <ProjectCard key={p.slug} project={p} />
             ))}
@@ -62,10 +73,12 @@ export default function Home() {
       </section>
 
       {/* Experience */}
-      <section className="mb-24">
+      <section className="career-section mb-24">
+        <div>
         <Label id="experience">career</Label>
         <h2 className="reveal mb-2 text-3xl font-semibold">Experience</h2>
         <p id="about" className="mb-8 max-w-2xl text-sm leading-relaxed text-soft">{profile.about}</p>
+        </div>
         <ol className="border-l border-line-strong">
           {experience.map((e) => (
             <li key={e.role + e.org} className="reveal relative mb-10 pl-6 last:mb-0">
@@ -95,8 +108,9 @@ export default function Home() {
           My <span className="gradient-text">skills</span>
         </h2>
         <p className="mb-8 text-sm text-muted">The tools I use to build, ship and run systems. Drag the sphere to spin it.</p>
+        <div className="grid items-center gap-8 lg:grid-cols-[0.7fr_1.3fr]">
         <SkillSphere logos={logos} />
-        <dl className="mx-auto mt-10 max-w-3xl border-t border-line">
+        <dl className="min-w-0 border-t border-line">
           {skills.map((s) => (
             <div key={s.group} className="reveal grid gap-2 border-b border-line py-3.5 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-4">
               <dt className="font-mono text-xs uppercase tracking-wider text-[#2fd3c0]">{s.group}</dt>
@@ -108,6 +122,7 @@ export default function Home() {
             </div>
           ))}
         </dl>
+        </div>
       </section>
 
       <section className="mb-24">
@@ -127,19 +142,19 @@ export default function Home() {
       </section>
 
       {/* Contact */}
-      <section className="reveal rounded-2xl border border-line-strong bg-card p-8 text-center">
+      <section className="contact-panel reveal relative overflow-hidden rounded-2xl border border-line-strong bg-card p-6 sm:p-8">
         <Label id="contact">contact</Label>
-        <h2 className="mb-3 text-3xl font-semibold">Let&apos;s build something</h2>
+        <h2 className="contact-title mb-5 font-semibold">Have something<br /><span className="gradient-text">in mind?</span></h2>
         <p className="mb-6 text-sm text-muted">Open to full stack and backend roles. I reply in Khmer, English or 中文.</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <a href={`mailto:${profile.email}`} className="rounded-md bg-gradient-to-r from-accent to-[#9b7bff] px-4 py-2 text-sm font-medium text-white">
+        <div className="flex flex-wrap gap-3">
+          <a href={`mailto:${profile.email}`} className="rounded-md bg-gradient-to-r from-accent to-[#9b7bff] px-5 py-3 text-sm font-medium text-white">
             {profile.email}
           </a>
-          <a href={profile.github} target="_blank" rel="noreferrer" className="rounded-md border border-line-strong px-4 py-2 text-sm text-soft hover:bg-raised">
+          <a href={profile.github} target="_blank" rel="noreferrer" className="rounded-md border border-line-strong px-5 py-3 text-sm text-soft hover:bg-raised">
             GitHub ↗
           </a>
           {profile.linkedin && (
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="rounded-md border border-line-strong px-4 py-2 text-sm text-soft hover:bg-raised">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="rounded-md border border-line-strong px-5 py-3 text-sm text-soft hover:bg-raised">
               LinkedIn ↗
             </a>
           )}

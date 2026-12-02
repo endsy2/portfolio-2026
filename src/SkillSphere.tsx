@@ -127,7 +127,7 @@ export default function SkillSphere({ logos }: { logos: Logo[] }) {
   }, [logos]);
 
   return (
-    <div ref={wrap} className="relative mx-auto aspect-square w-full max-w-lg">
+    <div ref={wrap} className="relative mx-auto aspect-square w-full max-w-xs">
       <canvas ref={canvas} className="absolute inset-0 size-full" aria-hidden />
       <div ref={box} className="absolute inset-0 cursor-grab touch-pan-y select-none active:cursor-grabbing" aria-label={`Skills: ${logos.map((l) => l.title).join(", ")}`} role="img">
         {logos.map((l) => (

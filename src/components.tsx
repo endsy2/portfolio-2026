@@ -28,7 +28,7 @@ export function Layers({ layers }: { layers: Layer[] }) {
           {i > 0 && <p className="py-1 text-center font-mono text-xs text-muted" aria-hidden>↓</p>}
           <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}>
             {row.map((box) => (
-              <div key={box} className="rounded-lg border border-line-strong bg-raised px-1.5 py-2.5 text-center text-xs wrap-anywhere text-soft sm:px-3 sm:text-sm">
+              <div key={box} className="rounded-lg border border-line-strong bg-raised px-1.5 py-2.5 text-center text-xs wrap-anywhere text-soft sm:px-2">
                 {box}
               </div>
             ))}
@@ -90,35 +90,45 @@ export function Shots({ gallery }: { gallery: Gallery }) {
 export function ProjectCard({ project, big = false }: { project: Project; big?: boolean }) {
   return (
     <article
-      className={`reveal group relative grid gap-5 rounded-xl border bg-raised p-5 transition hover:-translate-y-0.5 hover:border-accent/60 ${
-        big ? "border-line-strong md:grid-cols-[1.2fr_1fr]" : "border-line"
+      data-kind={project.kind}
+      data-featured={big || undefined}
+      className={`project-card reveal group relative grid gap-5 rounded-xl border bg-raised p-5 transition motion-safe:hover:-translate-y-0.5 hover:border-accent/60 sm:gap-6 sm:p-6 ${
+        big ? "border-line-strong md:grid-cols-2" : "border-line grid-rows-[auto_1fr]"
       }`}
     >
-      <div className="flex flex-col">
-        <p className="mb-1 font-mono text-xs text-muted">
+      {!big && (
+        <div className="project-preview" aria-hidden="true">
+          {project.cover ? (
+            <img src={project.cover.src} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+          ) : (
+            <div className="search-preview">
+              <span className="font-mono text-xs text-accent">image → embedding → match</span>
+              <span className="search-orbit" />
+              <span className="font-mono text-xs text-soft">Search beyond keywords.</span>
+            </div>
+          )}
+        </div>
+      )}
+      <div className="project-copy flex flex-col">
+        <p className="mb-3 font-mono text-xs leading-relaxed text-muted">
           {project.org}
           {project.period && ` · ${project.period}`}
         </p>
-        <h3 className="mb-2 text-lg font-medium">{project.title}</h3>
-        <p className="mb-4 text-sm leading-relaxed text-muted">{project.summary}</p>
+        <h3 className="mb-3 text-xl font-semibold tracking-tight">{project.title}</h3>
+        <p className="mb-5 text-base leading-relaxed text-soft">{project.summary}</p>
         {project.stat && <p className="mb-4 font-mono text-sm text-accent">{project.stat}</p>}
-        <div className="mt-auto">
+        <div className="mt-auto border-t border-line pt-4">
           <Tags items={project.stack.slice(0, 3)} />
-          <Link href={`/projects/${project.slug}`} aria-label={`Read ${project.title} case study`} className="mt-3 inline-block text-sm text-accent after:absolute after:inset-0 after:rounded-xl hover:underline">read case study →</Link>
+          <Link href={`/projects/${project.slug}`} aria-label={`Read ${project.title} case study`} className="mt-3 inline-block text-sm text-accent after:absolute after:inset-0 after:rounded-2xl hover:underline">read case study →</Link>
         </div>
       </div>
       {big && (
-        <div className="grid content-center rounded-lg bg-card p-4">
+        <div className="project-visual grid content-center rounded-xl border border-line/60 bg-card p-5">
           {project.problemGallery ? (
-            <div className="grid grid-cols-2 items-start justify-items-center gap-3">
-              {project.problemGallery.shots.map((shot, i) => (
-                <figure key={shot.src} className="w-full max-w-32">
-                  <img src={shot.src} alt={shot.caption} loading="lazy" className="aspect-[9/20] w-full rounded-2xl border-4 border-line-strong bg-black object-contain" />
-                  <figcaption className="mt-2 text-sm text-soft">
-                    {i === 0 ? "Passenger A selects A1" : "Passenger B sees A1 on hold"}
-                  </figcaption>
-                </figure>
-              ))}
+            <div className="product-composition">
+              <img src={project.cover?.src} alt={project.cover?.caption} loading="lazy" className="product-desktop" />
+              <img src={project.problemGallery.shots[0].src} alt={project.problemGallery.shots[0].caption} loading="lazy" className="product-phone" />
+              <span className="product-caption">One platform. Every part of the journey.</span>
             </div>
           ) : project.slug === "vtech-management-system" && project.flow ? (
             <figure>
